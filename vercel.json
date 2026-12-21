@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "frontend",
+      "framework": "vite",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
+    },
+    "bot": {
+      "root": "telegram-bot",
+      "entrypoint": "api/telegram.ts",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run typecheck",
+      "functions": { "api/telegram.ts": { "maxDuration": 30 } }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/telegram", "destination": { "service": "bot" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

@@ -1,0 +1,10 @@
+.tmp/
+**/.env*
+**/*.pem
+**/*service-account*.json
+**/credentials*.json
+**/node_modules/
+**/dist/
+**/test-results/
+**/playwright-report/
+**/coverage/

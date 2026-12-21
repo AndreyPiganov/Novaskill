@@ -1,8 +1,0 @@
-.env*
-.tmp/
-test-results/
-playwright-report/
-coverage/
-*.pem
-*service-account*.json
-credentials*.json
