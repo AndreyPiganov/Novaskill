@@ -1,0 +1,141 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-600.css';
+
+:root {
+  font:
+    16px/1.5 'IBM Plex Sans',
+    Arial,
+    sans-serif;
+  color: #17191e;
+  background: #f7f8fa;
+  --ink: #17191e;
+  --secondary: #505966;
+  --muted: #656f7f;
+  --blue: #2454d6;
+  --line: #e1e5eb;
+  --soft: #f2f4f7;
+  --green: #13704b;
+  --red: #b63434;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 20px;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button,
+a {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+strong,
+b {
+  font-weight: 600;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(32px, 3.2vw, 44px);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 17px;
+}
+.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+  flex: none;
+}
+.container {
+  width: min(1224px, 100% - 80px);
+  margin-inline: auto;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  min-height: 48px;
+  border-radius: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.primary:hover {
+  background: #1844be;
+}
+@media (max-width: 1000px) {
+  .container {
+    width: calc(100% - 48px);
+  }
+}
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+  h2 {
+    font-size: 20px;
+  }
+  .primary {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
