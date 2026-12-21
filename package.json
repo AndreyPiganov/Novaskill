@@ -18,11 +18,13 @@
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.2.5",
+    "google-auth-library": "^11.4.1",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-is": "^19.2.0",
     "recharts": "^3.7.0",
-    "react-is": "^19.2.0"
+    "validator": "^13.15.35"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -31,15 +33,16 @@
     "@types/node": "^24.10.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/validator": "^13.15.11",
     "@vitejs/plugin-react": "^5.1.1",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "jsdom": "^27.2.0",
     "prettier": "^3.7.0",
+    "tsx": "^4.20.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",
     "vite": "^7.2.4",
-    "vitest": "^4.0.0",
-    "tsx": "^4.20.0"
+    "vitest": "^4.0.0"
   }
 }
