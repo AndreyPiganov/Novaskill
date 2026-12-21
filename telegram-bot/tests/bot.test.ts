@@ -1,7 +1,7 @@
 import { it, expect, vi, afterEach } from 'vitest'
-import { webhook } from '../server/bot'
-import { saveEmail, SheetsError, type Sheets } from '../server/sheets'
-import api from '../api/telegram'
+import { webhook } from '../src/bot.js'
+import { saveEmail, SheetsError, type Sheets } from '../src/sheets.js'
+import api from '../api/telegram.js'
 import { JWT } from 'google-auth-library'
 
 const secret = 'test'

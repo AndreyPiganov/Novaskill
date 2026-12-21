@@ -1,0 +1,35 @@
+{
+  "name": "novaskill-telegram-bot",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sheets:init": "node --env-file-if-exists=.env.local scripts/setup.ts sheets",
+    "bot:setup": "node --env-file-if-exists=.env.local scripts/setup.ts setup",
+    "bot:status": "node --env-file-if-exists=.env.local scripts/setup.ts status",
+    "format": "prettier --write .",
+    "start": "node --env-file-if-exists=.env.local dist/src/http.js"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.4.1",
+    "validator": "^13.15.35"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.0",
+    "@types/validator": "^13.15.11",
+    "eslint": "^9.39.1",
+    "prettier": "^3.7.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.0"
+  }
+}

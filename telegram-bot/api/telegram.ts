@@ -1,5 +1,5 @@
-import { webhook } from '../server/bot.js'
-import { connect, saveEmail } from '../server/sheets.js'
+import { webhook } from '../src/bot.js'
+import { connect, saveEmail } from '../src/sheets.js'
 
 export default {
   async fetch(request: Request) {

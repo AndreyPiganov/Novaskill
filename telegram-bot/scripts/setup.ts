@@ -1,4 +1,4 @@
-import { connect, env, inboxTitle, listSheets, SheetsError } from '../server/sheets.ts'
+import { connect, env, inboxTitle, listSheets, SheetsError } from '../src/sheets.ts'
 import { initialize, summary } from './table.ts'
 
 class SetupError extends Error {}
@@ -13,8 +13,8 @@ async function telegram<T>(method: string, body: object = {}) {
   const data = (await res.json()) as { result: T }
   return data.result
 }
-function origin() {
-  const url = new URL(env('APP_URL'))
+function origin(name: 'FRONTEND_URL' | 'BOT_URL') {
+  const url = new URL(env(name))
   if (
     url.protocol !== 'https:' ||
     url.username ||
@@ -23,24 +23,23 @@ function origin() {
     url.search ||
     url.hash
   )
-    throw new SetupError('Укажите HTTPS-адрес сайта без дополнительных путей')
+    throw new SetupError(name + ' должен содержать HTTPS-адрес без дополнительных путей')
   return url.origin
 }
 async function main() {
   const action = process.argv[2]
   const mandatory = [
     'TELEGRAM_BOT_TOKEN',
-    'APP_URL',
     'GOOGLE_PRIVATE_KEY',
     'GOOGLE_SERVICE_ACCOUNT_EMAIL',
     'GOOGLE_SPREADSHEET_ID',
   ]
-  if (action === 'sheets') mandatory.push('WORK_TIME')
+  if (action === 'sheets') mandatory.push('FRONTEND_URL', 'WORK_TIME')
+  else mandatory.push('BOT_URL')
   if (action === 'setup') mandatory.push('TELEGRAM_WEBHOOK_SECRET')
   const missing = mandatory.filter((name) => !process.env[name]?.trim())
   if (missing.length) throw new SetupError('Заполните .env.local — ' + missing.join(', '))
-  const url = origin()
-  const endpoint = url + '/api/telegram'
+  const url = origin(action === 'sheets' ? 'FRONTEND_URL' : 'BOT_URL')
   const { username } = await telegram<{ username: string }>('getMe')
   if (!/^iloyou[a-z0-9_]*bot$/i.test(username))
     throw new SetupError('Нужно имя бота вида @iloyou2026bot')
@@ -51,6 +50,7 @@ async function main() {
     console.log('Таблица https://docs.google.com/spreadsheets/d/' + env('GOOGLE_SPREADSHEET_ID'))
     return
   }
+  const endpoint = url + '/api/telegram'
   const sheets = await listSheets(api)
   if (!sheets.some((s) => s.title === inboxTitle)) throw new SetupError('Выполните npm run sheets:init')
   if (action === 'setup') {
@@ -74,7 +74,7 @@ async function main() {
     'getWebhookInfo',
   )
   if (info.url !== endpoint)
-    throw new SetupError('Адрес webhook не соответствует APP_URL. Проверьте npm run bot:setup')
+    throw new SetupError('Адрес webhook не соответствует BOT_URL. Проверьте npm run bot:setup')
   console.log('Webhook зарегистрирован. Лист доступен. В очереди — ' + info.pending_update_count)
   if (info.last_error_date)
     console.warn('Последняя ошибка доставки — ' + new Date(info.last_error_date * 1000).toISOString())

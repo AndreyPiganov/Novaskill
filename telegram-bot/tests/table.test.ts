@@ -1,6 +1,6 @@
 import { it, vi, expect } from 'vitest'
-import { initialize, summary } from '../scripts/table'
-import { headers, reportTitle, inboxTitle } from '../server/sheets'
+import { initialize, summary } from '../scripts/table.js'
+import { headers, reportTitle, inboxTitle } from '../src/sheets.js'
 
 const report = summary('https://example.com', 'iloyou123bot', '20 минут')
 const list = (...names: string[]) => ({

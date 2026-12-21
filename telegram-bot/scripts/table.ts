@@ -1,5 +1,7 @@
-import { headers, reportTitle, inboxTitle, listSheets, textRow, type Sheets } from '../server/sheets.ts'
-import { recommendation } from '../src/analytics.ts'
+import { headers, reportTitle, inboxTitle, listSheets, textRow, type Sheets } from '../src/sheets.ts'
+
+const recommendation =
+  'NovaSkill стоит поэтапно переходить к собственному отделу продаж. За лето поток тёплых контактов вырос на 91,3%, а число горячих заявок удвоилось. При медиане первого касания 8 ч 40 мин начните с вечерних смен, когда приходит 64% контактов. Для графика 5/2 нужны 10 менеджеров и ещё двое для подмены, на время пилота и запусков сохраните поддержку подрядчика.'
 
 type Values = { values?: string[][] }
 export function summary(url: string, bot: string, time: string) {
