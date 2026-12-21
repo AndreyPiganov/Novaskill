@@ -1,6 +1,25 @@
 import { it, vi, expect } from 'vitest'
 import { initialize, summary } from '../scripts/table.js'
 import { headers, reportTitle, inboxTitle } from '../src/sheets.js'
+import { deploymentUrls } from '../scripts/urls.js'
+
+it.each(['https://nova.example', 'https://nova.example/'])(
+  'использует один домен отчёта и webhook для %s',
+  (url) => {
+    const urls = deploymentUrls(url)
+    expect(summary(urls.report, 'iloyou123bot', '20 минут')[1][1]).toBe('https://nova.example')
+    expect(urls.webhook).toBe('https://nova.example/api/telegram')
+  },
+)
+
+it.each([
+  'http://nova.example',
+  'https://nova.example/api/telegram',
+  'https://nova.example/?test=1',
+  'invalid',
+])('отклоняет неверный APP_URL %s', (url) => {
+  expect(() => deploymentUrls(url)).toThrow(/APP_URL/)
+})
 
 const report = summary('https://example.com', 'iloyou123bot', '20 минут')
 const list = (...names: string[]) => ({
