@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
+*.local
+*.log
+coverage/
+test-results/
+playwright-report/
+*service-account*.json
+credentials*.json
+*.pem
+.tmp/
