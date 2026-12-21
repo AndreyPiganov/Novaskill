@@ -20,7 +20,7 @@ export function App() {
         <div className={s.intro}>
           <div>
             <h1>Собственный отдел продаж</h1>
-            <p>Рекомендуем поэтапный переход. Начните с 7 менеджеров в смене и усильте вечерние часы.</p>
+            <p>Начните с вечерних смен. На текущий поток нужно 7 менеджеров в день и 10 в штате.</p>
           </div>
           <button className="primary" onClick={showDecision} aria-controls="decision">
             Показать рекомендацию <ArrowDown />

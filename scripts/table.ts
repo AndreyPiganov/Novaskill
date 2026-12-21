@@ -113,8 +113,15 @@ export async function initialize(api: Sheets, report: string[][]) {
       {
         updateCells: {
           start: { sheetId: sheet.sheetId, rowIndex: 0, columnIndex: 0 },
-          rows: rows.map(textRow),
-          fields: 'userEnteredValue',
+          rows: rows.map((row) => ({
+            values: textRow(row).values.map((cell) => {
+              const uri = cell.userEnteredValue.stringValue
+              return uri.startsWith('https://')
+                ? { ...cell, userEnteredFormat: { textFormat: { link: { uri } } } }
+                : cell
+            }),
+          })),
+          fields: 'userEnteredValue,userEnteredFormat.textFormat.link',
         },
       },
       ...layout(sheet.sheetId, title === reportTitle),

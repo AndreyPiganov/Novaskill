@@ -60,12 +60,13 @@ async function main() {
     const probe = await fetch(endpoint, {
       method: 'POST',
       redirect: 'manual',
-      body: '{}',
+      headers: { 'Content-Type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': secret },
+      body: JSON.stringify({ update_id: 0 }),
       signal: AbortSignal.timeout(15000),
     })
-    if (probe.status !== 403)
+    if (probe.status !== 200 || (await probe.text()) !== '')
       throw new SetupError(
-        'Проверьте публикацию функции и её переменные окружения, HTTP ' + probe.status,
+        'Проверьте публикацию функции и совпадение секрета webhook, HTTP ' + probe.status,
       )
     await telegram('setWebhook', { url: endpoint, secret_token: secret, allowed_updates: ['message'] })
   }

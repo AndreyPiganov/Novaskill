@@ -99,13 +99,13 @@ export function Evening() {
         </div>
       </div>
       <div className={s.launch}>
-        <h3>В дни запуска</h3>
-        <p>Пик длится около {launch.days} дней</p>
+        <h3>Контакты в дни запуска</h3>
+        <p>За день · пик длится около {launch.days} дней</p>
         <dl>
           {[
             [launch.average, 'в среднем'],
             [launch.peak, 'максимум'],
-            [launch.hotPeak, 'пик горячих'],
+            [launch.hotPeak, 'пик заявок'],
           ].map(([n, label]) => (
             <div key={label}>
               <dt>{label}</dt>

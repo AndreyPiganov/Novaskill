@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto'
-import isEmail from 'validator/lib/isEmail.js'
+import validator from 'validator'
 import type { Entry } from './sheets.js'
 
 const help =
@@ -31,7 +31,7 @@ export async function webhook(
     Response.json({ method: 'sendMessage', chat_id: message.chat.id, text })
   const email = typeof message.text === 'string' ? message.text.trim() : ''
   if (/^\/(start|help)(@\w+)?(\s|$)/i.test(email)) return reply(help)
-  if (!isEmail(email)) return reply('Не удалось распознать адрес. ' + help)
+  if (!validator.isEmail(email)) return reply('Не удалось распознать адрес. ' + help)
   if (!Number.isSafeInteger(message.date)) return new Response(null, { status: 400 })
   try {
     await save({ updateId: update.update_id, email, date: message.date })
