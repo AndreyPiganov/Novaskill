@@ -14,6 +14,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "sheets:init": "node --env-file-if-exists=.env.local scripts/setup.ts sheets",
+    "bot:setup": "node --env-file-if-exists=.env.local scripts/setup.ts setup",
+    "bot:status": "node --env-file-if-exists=.env.local scripts/setup.ts status",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -39,7 +42,6 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "jsdom": "^27.2.0",
     "prettier": "^3.7.0",
-    "tsx": "^4.20.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",
     "vite": "^7.2.4",

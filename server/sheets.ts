@@ -6,8 +6,10 @@ export const headers = ['Дата и время (МСК)', 'Email']
 export type Sheet = { sheetId: number; title: string; index: number }
 export type Sheets = <T>(path: string, body?: unknown) => Promise<T>
 export class SheetsError extends Error {
-  constructor(public status: number) {
+  readonly status: number
+  constructor(status: number) {
     super('Google Sheets API, HTTP ' + status)
+    this.status = status
   }
 }
 export function env(name: string) {
