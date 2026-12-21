@@ -1,0 +1,200 @@
+.team {
+  display: grid;
+  grid-template-columns: minmax(352px, 1fr) minmax(0, 1.9fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.people,
+.results {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+.people div,
+.results div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.team dt,
+.info p,
+.decision li {
+  font-size: 15px;
+  color: var(--secondary);
+}
+.team dd {
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.stats {
+  margin-top: 8px;
+}
+.stats div,
+.info summary,
+.decision summary,
+.controls,
+.controls div,
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stats div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stats div:last-child {
+  border: 0;
+}
+.stats dd {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.status {
+  color: var(--green);
+  font-weight: 500;
+  font-size: 15px;
+}
+.status[data-state='Дефицит'] {
+  color: var(--red);
+}
+.status[data-state='Резерв'] {
+  color: var(--blue);
+}
+.status:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.controls output {
+  width: 40px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 500;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+}
+.controls button:enabled:hover {
+  background: var(--soft);
+}
+.range {
+  margin: 8px 0 16px;
+  width: 100%;
+  height: 32px;
+  accent-color: var(--blue);
+}
+.results {
+  justify-content: space-between;
+  gap: 12px;
+}
+.explain {
+  font-size: 15px;
+}
+.info {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.team summary,
+.decision summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.team summary::-webkit-details-marker,
+.decision summary::-webkit-details-marker {
+  display: none;
+}
+.info summary {
+  color: var(--blue);
+  justify-content: flex-start;
+  font-size: 15px;
+  min-height: 32px;
+}
+.info p {
+  margin-top: 8px;
+}
+.info[open] svg,
+.decision[open] svg {
+  transform: rotate(180deg);
+}
+.decision {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0 28px;
+}
+.decision summary {
+  font-size: 22px;
+  min-height: 80px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.decision summary:hover {
+  color: var(--blue);
+}
+.decision p {
+  max-width: 900px;
+  font-size: 18px;
+  text-wrap: pretty;
+}
+.decision ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  list-style: none;
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--line);
+  margin: 24px 0 0;
+}
+.decision h3 {
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+@media (max-width: 960px) {
+  .team,
+  .decision ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .team {
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .controls label {
+    font-size: 14px;
+  }
+  .controls div {
+    gap: 0;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .decision {
+    padding: 0 16px;
+  }
+  .decision summary {
+    font-size: 20px;
+    min-height: 64px;
+  }
+  .decision p {
+    font-size: 16px;
+  }
+  .people {
+    gap: 20px;
+  }
+  .team dt {
+    font-size: 14px;
+  }
+}

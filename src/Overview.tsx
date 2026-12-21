@@ -47,7 +47,7 @@ export function Traffic() {
         </Suspense>
       </figure>
       <p className={s.ratio}>
-        На одну горячую заявку приходится <b>{format(current.warm / current.hot)}</b> тёплого контакта
+        Тёплых контактов на одну горячую заявку — <b>{format(current.warm / current.hot)}</b>
       </p>
     </Panel>
   )
