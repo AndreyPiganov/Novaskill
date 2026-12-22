@@ -32,7 +32,7 @@ npm run dev
 
 ### Docker Compose
 
-nginx раздаёт отчёт по адресу [127.0.0.1:8080](http://127.0.0.1:8080), бот слушает [127.0.0.1:8081](http://127.0.0.1:8081/health).
+nginx раздаёт отчёт по адресу [127.0.0.1:8080](http://127.0.0.1:8080). Бот загружает `telegram-bot/.env.local` и работает через Long Polling без входящего HTTP-порта. Для одного токена запускайте только один экземпляр через Compose или `npm run dev`.
 
 ```sh
 docker compose up --build -d
@@ -40,7 +40,7 @@ docker compose ps
 docker compose down
 ```
 
-Последняя команда останавливает локальный проект. Для отдельного запуска добавьте к команде `up` имя сервиса `dashboard` или `telegram-bot`. Чтобы передать боту настройки из локального файла, используйте `docker compose --env-file telegram-bot/.env.local up --build -d telegram-bot`. Без настроек работает проверка `/health`, а webhook отвечает 503.
+Последняя команда останавливает локальный проект. После изменения настроек перезапустите бота командой `docker compose up -d --force-recreate telegram-bot`. Проверить имя бота и обработку сообщений можно через `docker compose logs -f telegram-bot`. Для запуска одного отчёта достаточно `docker compose up --build -d dashboard`.
 
 ## Как читать отчёт
 

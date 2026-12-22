@@ -10,15 +10,7 @@ services:
       retries: 3
   telegram-bot:
     build: ./telegram-bot
-    ports:
-      - '127.0.0.1:8081:3000'
-    environment:
-      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
-      GOOGLE_SERVICE_ACCOUNT_EMAIL: ${GOOGLE_SERVICE_ACCOUNT_EMAIL:-}
-      GOOGLE_PRIVATE_KEY: ${GOOGLE_PRIVATE_KEY:-}
-      GOOGLE_SPREADSHEET_ID: ${GOOGLE_SPREADSHEET_ID:-}
-    healthcheck:
-      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3000/health']
-      interval: 10s
-      timeout: 3s
-      retries: 3
+    command: ['node', 'dist/src/dev.js']
+    env_file:
+      - path: ./telegram-bot/.env.local
+        required: false
