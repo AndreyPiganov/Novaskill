@@ -21,24 +21,37 @@ export async function webhook(
   if (!matches(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), secret))
     return new Response(null, { status: 403 })
   const update = await request.json().catch(() => null)
-  if (!Number.isSafeInteger(update?.update_id) || update.update_id < 0)
-    return new Response(null, { status: 400 })
-  const message = update.message
-  if (message?.chat?.type !== 'private' || !Number.isSafeInteger(message.chat.id))
-    return new Response(null, { status: 200 })
-  // Telegram executes the API method supplied in the webhook response.
-  const reply = (text: string) =>
-    Response.json({ method: 'sendMessage', chat_id: message.chat.id, text })
-  const email = typeof message.text === 'string' ? message.text.trim() : ''
-  if (/^\/(start|help)(@\w+)?(\s|$)/i.test(email)) return reply(help)
-  if (!validator.isEmail(email)) return reply('Не удалось распознать адрес. ' + help)
-  if (!Number.isSafeInteger(message.date)) return new Response(null, { status: 400 })
+  if (!isUpdate(update)) return new Response(null, { status: 400 })
   try {
-    await save({ updateId: update.update_id, email, date: message.date })
-    return reply('Email сохранён на листе «Задача 2»')
+    const reply = await handleUpdate(update, save)
+    return reply
+      ? Response.json({ method: 'sendMessage', ...reply })
+      : new Response(null, { status: 200 })
   } catch {
-    // Let Telegram retry without exposing credentials, message contents or addresses.
     console.error('Ошибка записи в Google Sheets')
     return new Response(null, { status: 503 })
   }
+}
+
+type Update = {
+  update_id: number
+  message?: { chat?: { type: string; id: number }; text?: string; date: number }
+}
+
+export function isUpdate(value: unknown): value is Update {
+  const id = (value as Update | null)?.update_id
+  return typeof id === 'number' && Number.isSafeInteger(id) && id >= 0
+}
+
+export async function handleUpdate(update: Update, save: (entry: Entry) => Promise<void>) {
+  const message = update.message
+  if (message?.chat?.type !== 'private' || !Number.isSafeInteger(message.chat.id)) return
+  const chat_id = message.chat.id
+  const reply = (text: string) => ({ chat_id, text })
+  const email = typeof message.text === 'string' ? message.text.trim() : ''
+  if (/^\/(start|help)(@\w+)?(\s|$)/i.test(email)) return reply(help)
+  if (!validator.isEmail(email)) return reply('Не удалось распознать адрес. ' + help)
+  if (!Number.isSafeInteger(message.date)) return
+  await save({ updateId: update.update_id, email, date: message.date })
+  return reply('Email сохранён на листе «Задача 2»')
 }

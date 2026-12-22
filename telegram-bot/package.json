@@ -7,7 +7,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "npm run build && npm start",
+    "dev": "npm run build && node --env-file-if-exists=.env --env-file-if-exists=.env.local dist/src/dev.js",
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
