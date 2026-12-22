@@ -12,7 +12,8 @@
       "root": "telegram-bot",
       "entrypoint": "api/telegram.ts",
       "installCommand": "npm ci",
-      "buildCommand": "npm run typecheck",
+      "buildCommand": "npm run vercel-build",
+      "devCommand": "npm run build && npm start",
       "functions": { "api/telegram.ts": { "maxDuration": 30 } }
     }
   },

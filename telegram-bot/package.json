@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "npm run build && node --env-file-if-exists=.env --env-file-if-exists=.env.local dist/src/dev.js",
     "build": "tsc -p tsconfig.build.json",
+    "vercel-build": "npm run typecheck && node scripts/deploy.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
