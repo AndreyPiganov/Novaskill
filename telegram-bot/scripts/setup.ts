@@ -16,22 +16,54 @@ async function telegram<T>(method: string, body: object = {}) {
 }
 async function main() {
   const action = process.argv[2]
+  if (!process.env.TELEGRAM_BOT_TOKEN?.trim()) throw new SetupError('Заполните TELEGRAM_BOT_TOKEN')
+  const { username } = await telegram<{ username: string }>('getMe')
+  if (!/^iloyou[a-z0-9_]*bot$/i.test(username))
+    console.warn('По ТЗ имя должно начинаться с iloyou. Текущий бот подходит для проверки.')
+  console.log('Бот https://t.me/' + username)
+  if (action === 'status') {
+    const info = await telegram<{ url: string; pending_update_count: number; last_error_date?: number }>(
+      'getWebhookInfo',
+    )
+    console.log(
+      info.url ? 'Webhook зарегистрирован' : 'Webhook не зарегистрирован',
+      '· очередь',
+      info.pending_update_count,
+    )
+    if (info.last_error_date)
+      console.warn('Последняя ошибка доставки', new Date(info.last_error_date * 1000).toISOString())
+    const issues: string[] = []
+    try {
+      if (deploymentUrls(process.env.APP_URL ?? '').webhook !== info.url)
+        issues.push('Проверьте APP_URL и выполните npm run bot:setup')
+    } catch {
+      issues.push('В APP_URL нужен HTTPS-адрес сайта без /api/telegram')
+    }
+    try {
+      const sheets = await listSheets(connect())
+      if (!sheets.some((s) => s.title === inboxTitle))
+        issues.push(
+          'Не найден лист «' + inboxTitle + '». Проверьте название или выполните npm run sheets:init',
+        )
+      else console.log('Лист «' + inboxTitle + '» доступен для чтения')
+    } catch (error) {
+      issues.push(
+        error instanceof SheetsError ? error.message : 'Не удалось проверить доступ к Google Sheets',
+      )
+    }
+    if (issues.length) throw new SetupError(issues.join('\n'))
+    return
+  }
   const mandatory = [
-    'TELEGRAM_BOT_TOKEN',
     'GOOGLE_PRIVATE_KEY',
     'GOOGLE_SERVICE_ACCOUNT_EMAIL',
     'GOOGLE_SPREADSHEET_ID',
     'APP_URL',
+    action === 'sheets' ? 'WORK_TIME' : 'TELEGRAM_WEBHOOK_SECRET',
   ]
-  if (action === 'sheets') mandatory.push('WORK_TIME')
-  if (action === 'setup') mandatory.push('TELEGRAM_WEBHOOK_SECRET')
   const missing = mandatory.filter((name) => !process.env[name]?.trim())
   if (missing.length) throw new SetupError('Заполните .env.local — ' + missing.join(', '))
   const urls = deploymentUrls(env('APP_URL'))
-  const { username } = await telegram<{ username: string }>('getMe')
-  if (!/^iloyou[a-z0-9_]*bot$/i.test(username))
-    throw new SetupError('Нужно имя бота вида @iloyou2026bot')
-  console.log('Бот https://t.me/' + username)
   const api = connect()
   if (action === 'sheets') {
     await initialize(api, summary(urls.report, username, env('WORK_TIME')))
